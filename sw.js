@@ -1,4 +1,4 @@
-const CACHE='english-journey-v3-002-'+self.registration.scope;
+const CACHE='english-journey-v3-004-'+self.registration.scope;
 const FILES=['./','./index.html','./config.js','./cloud.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('english-journey-')&&k.endsWith(self.registration.scope)&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
